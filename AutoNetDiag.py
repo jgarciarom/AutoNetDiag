@@ -5,6 +5,7 @@
 #///////////////////////////////////////////////////////////////////////////
 
 import socket
+#python native library
 
 def get_local_ip():
 # Returns the local IP the device uses to connect to the net, returns none if theres no interface
@@ -26,7 +27,19 @@ def get_local_ip():
     s.close()
 
 def check_interfaz():
+  # Check ip there is a valid local IP
 
+  ip = get_local_ip():
+
+  if ip is None:
+    print("[ERROR] There is no network interface active")
+    print("Check the 
+    
+  if ip 
+
+  if 
+  
+  
 
 # 2. LoopBack ////////////////////////////////////
 # Is TCP/IP ok?
