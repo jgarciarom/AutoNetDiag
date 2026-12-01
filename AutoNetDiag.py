@@ -10,8 +10,20 @@ def get_local_ip():
 # Returns the local IP the device uses to connect to the net, returns none if theres no interface
   
   s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+  try:
 
+    
+    # (UDP) IT doesnt send packages, it just asks the system the interface that would be used to reach a destiny.
+    s.connect(("8.8.8.8",80))
+
+    return s.getsockname()[0]
+
+  except OSError:
   
+    return None
+
+  finally:
+    s.close()
 
 def check_interfaz():
 
