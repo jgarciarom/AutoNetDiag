@@ -65,18 +65,17 @@ def ping(host,count=2):
       timeout=10,
     )
     return result.returncode == 0
-  except subproccess.TimeoutExpired:
+  except subprocess.TimeoutExpired:
     return False
 
 def check_loopback():
-  if not ping(127.0.0.1):
-    print("[ERROR] Loopback ping failed: local TCP/IP stack is borken")
+  if not ping("127.0.0.1"):
+    print("[ERROR] Loopback ping failed: local TCP/IP stack is broken")
     print("        Check the network driver, firewall or OS network config")
     return False
 
-  print ("[ERROR] Loopback ping failed: local TCP/IP stack is broken")
-  print ("        Check the network driver, firewall or OS network config")
-  return False
+  print("[OK] Loopback (127.0.0.1) responds")
+  return True
 
 if __name__ == "__main__":
   check_loopback()
@@ -107,9 +106,11 @@ def ping (host, count=2):
 # 8.8.8.8 or 1.1.1.1 (double check if)
 # Error: Router or ISP
 
+
 # 5. DNS Resolution////////////////////////////////////////////
 # Solve a name like google.com
 # Error: DNS
+
 
 # 6. Conectibity by name////////////////////////////
 
