@@ -84,9 +84,11 @@ if __name__ == "__main__":
 # 3. Gateway//////////////////////////////////////////
 # Router ping,  
 # Error: Local network (Cable, switch, Router, Wi-Fi)
+
 import platform
 import re
-import subrpocess
+import socket
+import subprocess
 
 def ping (host, count=2):
   param = "-n" if platform.system().lower() == "windows" else "-c"
@@ -101,10 +103,24 @@ def ping (host, count=2):
   except subprocess.TimeoutExpired:
     return False
 
-
 # 4. Ping to a public IP///////////////////////////////////////
 # 8.8.8.8 or 1.1.1.1 (double check if)
 # Error: Router or ISP
+
+INTERNET_TARGETS = ["8.8.8.8" , "1.1.1.1"]
+
+def check_internet():
+  for target in INTERNET_TARGETS:
+    if ping(target):
+      print(f"[OK] Internet reachable by IP ({target} responds)")
+      return True
+
+  print("[ERROR] No Internet access by IP")
+  print("        The gateway responds, so check the router's WAN link or ISP")
+  return False
+
+if __name__ == "__main__":
+  check_internet()
 
 
 # 5. DNS Resolution////////////////////////////////////////////
