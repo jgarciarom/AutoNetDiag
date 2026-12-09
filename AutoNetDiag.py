@@ -1,7 +1,8 @@
-echo=======================================================================
-echo                        AutoNetDiag
-echo                        by Jgarciarom
-echo=======================================================================
+print=======================================================================
+print                        AutoNetDiag
+print                       by Jgarciarom
+print=======================================================================
+
 # 1. Is Net Interface Active///////////////////////
 # - Asigned Ip Adapter
 # - Error: Device or Cable
@@ -26,7 +27,7 @@ def get_local_ip():
 
 def check_interface():
   # Check ip there is a valid local IP
-  ip = get_local_ip():
+  ip = get_local_ip()
   
   if ip is None:
     print("[ERROR] There is no network interface active")
@@ -34,13 +35,13 @@ def check_interface():
     return False
     
   if ip.startswith("169.254"):
-    print("[ERROR] No hay interfaz de red activa")
-    print("Revisa el cable, or DHCP server")
+    print(f"[ERROR] APIPA adress ({ip}): the device  did not receive an IP via DHCP")
+    print("Check the router or the DHCP server")
     return False
 
   if ip.startswith("127."):
-    print(f"[ERROR] IP APIPA ({ip}): the device  didn't recive IP by DHCP")
-    return false
+    print(f"[ERROR] Only loopback address ({ip}): no real network")
+    return False
 
   print(f"[OK] Active interface, Local IP: {ip}")
   return True
@@ -51,11 +52,56 @@ if __name__=="__main__":
 # 2. LoopBack ////////////////////////////////////
 # Is TCP/IP ok?
 # Error: TCP/IP
+import platform
+import subprocess
+
+def ping(host,count=2):
+  param = "-n" if platform.system().lower() == "windows" else "-c"
+  try:
+    result = subprocess.run(
+      ["ping", param, str(count), host],
+      capture_output=True,
+      text=True,
+      timeout=10,
+    )
+    return result.returncode == 0
+  except subproccess.TimeoutExpired:
+    return False
+
+def check_loopback():
+  if not ping(127.0.0.1):
+    print("[ERROR] Loopback ping failed: local TCP/IP stack is borken")
+    print("        Check the network driver, firewall or OS network config")
+    return False
+
+  print ("[ERROR] Loopback ping failed: local TCP/IP stack is broken")
+  print ("        Check the network driver, firewall or OS network config")
+  return False
+
+if __name__ == "__main__":
+  check_loopback()
 
 
 # 3. Gateway//////////////////////////////////////////
 # Router ping,  
 # Error: Local network (Cable, switch, Router, Wi-Fi)
+import platform
+import re
+import subrpocess
+
+def ping (host, count=2):
+  param = "-n" if platform.system().lower() == "windows" else "-c"
+  try:
+    result = subprocess.run(
+      ["ping", param, str(count), host],
+      capture_output=True,
+      text=True,
+      timeout=10,
+    )
+    return result.returncode == 0 and "ttl=" in result.stdout.lower()
+  except subprocess.TimeoutExpired:
+    return False
+
 
 # 4. Ping to a public IP///////////////////////////////////////
 # 8.8.8.8 or 1.1.1.1 (double check if)
