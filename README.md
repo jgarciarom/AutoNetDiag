@@ -14,4 +14,4 @@ AutoNetDiag will check the connection of your device following 7 phases:
 
 On top of this, the script will run a speedtest to get download and upload speeds.
 
-As this script is still a WIP, more things will be added to make ir more precise with time. My idea is to make this script a full on program.
+As this script is still a WIP, more things will be added to make it more precise with time. My idea is to make this script a full on program.
